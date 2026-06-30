@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ── Brand tokens ─────────────────────────────────────────────── */
+:root {
+  --navy:       #153063;
+  --teal:       #1E817C;
+  --white:      #ffffff;
+  --light-grey: #F5F7F9;
+  --dark-text:  #0F172A;
+}
+
+/* ── Tailwind theme ───────────────────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-poppins);
+}
+
+/* ── Base element defaults ────────────────────────────────────── */
+@layer base {
+  body {
+    font-family: var(--font-poppins), sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--dark-text);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1 {
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    line-height: 1.75;
+  }
+}
+
+/* ── Type scale ───────────────────────────────────────────────── */
+/*
+  Apply these semantic classes to elements in your components.
+  They carry font-size, weight, line-height, and letter-spacing.
+  Colour and spacing are set at the component level.
+
+  Scale summary:
+    .type-hero        Hero H1             clamp(36px → 60px)   700  Bold
+    .type-section     Section H2          clamp(28px → 40px)   600  SemiBold
+    .type-card        Card / block H3     20px                 600  SemiBold
+    .type-body-lg     Lead / hero copy    18px                 400  Regular
+    .type-body        Standard body       16px                 400  Regular
+    .type-button      CTAs                15px                 500  Medium
+    .type-nav         Nav links           14px                 500  Medium
+    .type-label       Badges / tags       12px uppercase       600  SemiBold
+    .type-caption     Trust / footnotes   13px                 400  Regular
+*/
+@layer components {
+
+  /* Hero heading ─ full-width, fluid */
+  .type-hero {
+    font-size: clamp(2.25rem, 4vw + 1.5rem, 3.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+  }
+
+  /* Section heading ─ interior page sections */
+  .type-section {
+    font-size: clamp(1.75rem, 2.5vw + 0.75rem, 2.5rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.016em;
+  }
+
+  /* Card / block title */
+  .type-card {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  /* Large body ─ hero subtext, section leads */
+  .type-body-lg {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  /* Standard body */
+  .type-body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  /* Button label */
+  .type-button {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+
+  /* Navigation link */
+  .type-nav {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  /* Badge / tag / eyebrow label ─ always uppercase */
+  .type-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Small supporting text, trust items, captions */
+  .type-caption {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.005em;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
